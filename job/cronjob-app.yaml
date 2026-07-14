@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: random-user-job
+  namespace: banco
+
+spec:
+  schedule: "*/5 * * * *"
+  #schedule: "*/30 * * * *"
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: random-user-job
+              image: borge98/random-user-job:1.0
+              imagePullPolicy: IfNotPresent
+
+              env:
+                - name: POSTGRES_URL
+                  value: postgresql://admin:admin123@postgres-service:5432/development
+
+          restartPolicy: OnFailure

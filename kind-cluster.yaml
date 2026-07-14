@@ -1,0 +1,19 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: cluster-kub-xyz
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # Expõe a porta 5432 do host -> node, útil se quiser acessar o Postgres via NodePort
+      - containerPort: 30432
+        hostPort: 5432
+        protocol: TCP
+  - role: worker
+    extraMounts:
+      - hostPath: /home/borge/kubern-data/hostdir/data-pv
+        containerPath: /mnt/data/postgres
+        
+  - role: worker
+    extraMounts:
+      - hostPath:  /home/borge/kubern-data/hostdir/data-pv
+        containerPath: /mnt/data/postgres
